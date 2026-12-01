@@ -1,0 +1,18 @@
+services:
+  mongo:
+    image: mongo:5
+    restart: always
+  backend:
+    build: .
+    ports:
+      - "8083:5000"
+    depends_on:
+      - mongo
+    restart: always
+  frontend:
+    build: ./front/react-jwt-auth
+    ports:
+      - "3003:80"
+    depends_on:
+      - backend
+    restart: always
